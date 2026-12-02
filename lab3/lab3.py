@@ -124,10 +124,10 @@ def spline_eval(xs, coeffs, x):
 def poly_str(coeffs, digits=6):
     parts = []
     for k, v in enumerate(coeffs):
-        if abs(v) < 10 ** -(digits + 2):
+        if v == 0:
             continue
         sign = "−" if v < 0 else "+"
-        term = f"{abs(v):.{digits}f}" + ("" if k == 0 else "x" if k == 1 else f"x^{k}")
+        term = f"{abs(v):.{digits}e}" + ("" if k == 0 else "x" if k == 1 else f"x^{k}")
         parts.append(f"{sign} {term}")
     s = " ".join(parts)
     return s[2:] if s.startswith("+ ") else "−" + s[2:]
@@ -196,7 +196,7 @@ def main():
         rep.para(doc, f"Многочлен Ньютона N{n}(x) = " + " + ".join(
             [f"({dd[0]:.6e})"] +
             [f"({dd[k]:.6e})" + "".join(f"(x − {xs[j]:g})" for j in range(k)) for k in range(1, n + 1)]
-        ).replace("− -", "+ "))
+        ).replace("− -", "+ ").replace("(x − 0)", "x"))
         rep.para(doc, "Після розкриття дужок N(x) = " + poly_str(nc) +
                  f"; max|Lₖ − Nₖ| коефіцієнтів = {np.max(np.abs(lc - nc)):.2e} — це той самий многочлен.")
         rep.para(doc, "Коефіцієнти природного кубічного сплайна на відрізках [xᵢ₋₁; xᵢ]:")
